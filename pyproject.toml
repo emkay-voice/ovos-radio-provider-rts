@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ovos-radio-provider-rts"
+version = "0.1.0a1"
+description = "French-speaking Switzerland's public radio, RTS, for Emkay and OpenVoiceOS: RTS Première, Espace 2, Couleur 3 and Option Musique with today's programmes. Off until you have read RTS' terms and turn it on."
+readme = "README.md"
+license = {text = "Apache-2.0"}
+authors = [{name = "emkay-voice"}]
+maintainers = [{name = "Andreas Lorensen"}]
+requires-python = ">=3.10"
+keywords = ["ovos", "openvoiceos", "radio", "radio guide", "rts", "couleur 3", "switzerland", "suisse", "emkay"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "License :: OSI Approved :: Apache Software License",
+    "Intended Audience :: End Users/Desktop",
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Sound/Audio",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+]
+dependencies = [
+    "ovos-media-provider-radio>=0.1.0a4",
+    "tzdata",
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.urls]
+Homepage = "https://github.com/emkay-voice/ovos-radio-provider-rts"
+Issues = "https://github.com/emkay-voice/ovos-radio-provider-rts/issues"
+Emkay = "https://github.com/emkay-voice/emkay"
+Icon = "https://raw.githubusercontent.com/emkay-voice/ovos-radio-provider-rts/main/icon.png"
+
+[project.entry-points."ovos.radio.provider"]
+rts = "ovos_radio_provider_rts:RTSProvider"
+
+[tool.setuptools]
+packages = ["ovos_radio_provider_rts"]
+
+[tool.setuptools.package-dir]
+ovos_radio_provider_rts = ""
+
+[tool.setuptools.package-data]
+ovos_radio_provider_rts = ["*.json", "*.png", "*.svg"]

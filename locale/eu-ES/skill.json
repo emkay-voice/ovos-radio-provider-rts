@@ -1,0 +1,20 @@
+{
+ "skill_id": "ovos-radio-provider-rts.emkay-voice",
+ "source": "https://github.com/emkay-voice/ovos-radio-provider-rts",
+ "package_name": "ovos-radio-provider-rts",
+ "pip_spec": "ovos-radio-provider-rts",
+ "license": "Apache-2.0",
+ "author": "emkay-voice",
+ "name": "RTS",
+ "description": "RTS, Suitza frantsesduneko irrati publikoa, bere programekin.",
+ "examples": [
+  "jarri RTS Première",
+  "zer dago Espace 2 irratian"
+ ],
+ "tags": [
+  "emkay",
+  "radio",
+  "radio guide"
+ ],
+ "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-radio-provider-rts/main/icon.png"
+}
