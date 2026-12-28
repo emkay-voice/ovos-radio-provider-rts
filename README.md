@@ -1,8 +1,8 @@
 # <img src='https://raw.githubusercontent.com/emkay-voice/ovos-radio-provider-rts/main/icon.png' card_color='#880E4F' width='50' height='50' style='vertical-align:bottom'/> RTS radio, Switzerland
 
 French-speaking Switzerland's public radio, RTS, for
-[ovos-media-provider-radio](https://github.com/emkay-voice/ovos-media-provider-radio): RTS Première, Espace 2, Couleur 3 and Option
-Musique with today's programmes. Made for [Emkay](https://emkay.ai), works on any OpenVoiceOS.
+[ovos-media-provider-radio](https://github.com/emkay-voice/ovos-media-provider-radio): RTS Première, Espace 2 and Option Musique
+with today's programmes, and Couleur 3 without. Made for [Emkay](https://emkay.ai), works on any OpenVoiceOS.
 
 To ask what is on, install [ovos-skill-radio](https://github.com/emkay-voice/ovos-skill-radio) too: the stations play without it.
 
@@ -15,7 +15,8 @@ This is an alpha. It is not made or approved by RTS.
 
 ## Only today
 
-RTS asks programs not to read its pages for other days (its robots.txt), so tomorrow isn't known until it is there. There are no recordings.
+RTS asks programs not to read its pages for other days (its robots.txt), so tomorrow isn't known until it is there. Just after midnight the page
+can still be yesterday's, and then nothing is known. Couleur 3's page doesn't tell its programmes. There are no recordings.
 
 ## Who is behind it
 

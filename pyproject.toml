@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "ovos-radio-provider-rts"
 version = "0.1.0a1"
-description = "French-speaking Switzerland's public radio, RTS, for Emkay and OpenVoiceOS: RTS Première, Espace 2, Couleur 3 and Option Musique with today's programmes. Off until you have read RTS' terms and turn it on."
+description = "French-speaking Switzerland's public radio, RTS, for Emkay and OpenVoiceOS: RTS Première, Espace 2 and Option Musique with today's programmes, and Couleur 3. Off until you have read RTS' terms and turn it on."
 readme = "README.md"
 license = {text = "Apache-2.0"}
 authors = [{name = "emkay-voice"}]

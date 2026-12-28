@@ -12,8 +12,8 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""RTS, French-speaking Switzerland's public broadcaster, for ovos-media-provider-radio: RTS Première, Espace 2, Couleur 3 and Option
-Musique with today's programmes.
+"""RTS, French-speaking Switzerland's public broadcaster, for ovos-media-provider-radio: RTS Première, Espace 2 and Option Musique
+with today's programmes, and Couleur 3, whose page doesn't tell them.
 
 The programmes are read from each station's own page at rts.ch, which has the day it is. The pages for other days are closed to
 programs (robots.txt), so they are left alone. RTS' terms allow private use only and ask for written permission for anything
@@ -41,6 +41,9 @@ STATIONS = {
     "espace2": ("Espace 2", "espace-2", "espace-2", ["rts espace 2", "espace deux"]),
     "couleur3": ("Couleur 3", "couleur3", "couleur3", ["rts couleur 3", "couleur trois"]),
     "optionmusique": ("Option Musique", "option-musique", "option-musique", ["rts option musique"])}
+
+#: those whose page has the programmes
+GUIDED = ("premiere", "espace2", "optionmusique")
 
 
 def plain(markup):
@@ -98,9 +101,9 @@ class RTSProvider(RadioProvider):
                 for id_, (name, page, stream, says) in STATIONS.items()]
 
     def programmes(self, start, end, stations):
-        wanted, out, wrong = [s for s in stations if s in STATIONS], {}, None
+        wanted, out, wrong = [s for s in stations if s in GUIDED], {s: [] for s in stations if s in STATIONS and s not in GUIDED}, None
         if start > time.time() + 86400 or end < time.time() - 86400:
-            return {s: [] for s in wanted}        # only today is known
+            return {**out, **{s: [] for s in wanted}}        # only today is known
         for station in wanted:
             try:
                 out[station] = [p for p in self._today(station) if p.end > start and p.start < end]

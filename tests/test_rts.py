@@ -40,12 +40,12 @@ def test_only_today_is_asked_for():
     today = datetime.datetime.now(ZoneInfo("Europe/Zurich")).date()
     p.get = lambda address: asked.append(address) or (page(today) if "espace" in address else "<html></html>")
     midnight = at(today.year, today.month, today.day)
-    told = p.programmes(midnight, midnight + 86400, ["espace2", "couleur3", "unknown"])
-    assert [r.title for r in told["espace2"]] == ["CQFD", "Vacarme"] and list(told) == ["espace2"]        # the other one failed
+    told = p.programmes(midnight, midnight + 86400, ["espace2", "optionmusique", "couleur3", "unknown"])
+    assert [r.title for r in told["espace2"]] == ["CQFD", "Vacarme"] and told == {"couleur3": [], "espace2": told["espace2"]}        # the other one failed
     assert p.programmes(now + 2 * 86400, now + 3 * 86400, ["espace2"]) == {"espace2": []}
-    assert asked == ["https://www.rts.ch/espace-2/", "https://www.rts.ch/couleur3/"] and not any("date" in a for a in asked)
+    assert asked == ["https://www.rts.ch/espace-2/", "https://www.rts.ch/option-musique/"] and not any("date" in a for a in asked)
     with pytest.raises(ValueError):
-        p.programmes(midnight, midnight + 86400, ["couleur3"])
+        p.programmes(midnight, midnight + 86400, ["optionmusique"])
 
 
 def test_it_is_off_until_its_terms_are_read():
